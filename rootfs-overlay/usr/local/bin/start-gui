@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+
+if [ ! -S /run/dbus/system_bus_socket ]; then
+    mkdir -p /run/dbus || {
+        echo "start-gui: could not create /run/dbus." >&2
+        exit 1
+    }
+
+    dbus-daemon --system --fork || {
+        echo "start-gui: could not start the system D-Bus daemon." >&2
+        exit 1
+    }
+fi
+
+if [ ! -S /run/dbus/system_bus_socket ]; then
+    echo "start-gui: system D-Bus socket is unavailable." >&2
+    exit 1
+fi
+
+mkdir -p /run/user/0 || {
+    echo "start-gui: could not create /run/user/0." >&2
+    exit 1
+}
+chmod 700 /run/user/0 || {
+    echo "start-gui: could not secure /run/user/0." >&2
+    exit 1
+}
+
+export XDG_RUNTIME_DIR=/run/user/0
+exec startxfce4

@@ -1,0 +1,5 @@
+target/
+build/
+kernel/*.elf
+kernel/*.bin
+bin-cache/*

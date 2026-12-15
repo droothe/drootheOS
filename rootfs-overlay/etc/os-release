@@ -1,0 +1,4 @@
+NAME="drootheOS"
+ID=drootheos
+VERSION_ID="0.1.0"
+KERNEL="Ranix"

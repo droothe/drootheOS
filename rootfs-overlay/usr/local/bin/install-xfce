@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+dpm update
+dpm install \
+    xserver-xorg-core \
+    xserver-xorg-video-fbdev \
+    xserver-xorg-input-libinput \
+    xinit \
+    xterm \
+    dbus-x11 \
+    x11-xserver-utils \
+    grep \
+    hostname \
+    util-linux \
+    xfce4-session \
+    xfwm4 \
+    xfdesktop4 \
+    xfce4-panel \
+    xfce4-terminal \
+    thunar
